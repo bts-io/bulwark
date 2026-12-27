@@ -26,6 +26,7 @@ import { tokenRefreshActions } from './auth/token-refresh';
 import { signOutActions } from './auth/sign-out';
 import { accountSwitchActions } from './auth/account-switch';
 import { startUpActions } from './auth/start-up';
+import { followLoginNews } from './auth/refused-password';
 import { sharedSessionActions } from './auth/shared-session';
 import { identityActions } from './auth/identities';
 
@@ -202,6 +203,8 @@ useAuthStore.subscribe((state) => {
     freshLoginDone();
   }
 });
+
+if (typeof window !== 'undefined') followLoginNews(useAuthStore.setState, useAuthStore.getState);
 
 // Another tab signed everyone out: this one's cookies and account list are
 // gone too, so leave for the login page instead of showing stale mail.

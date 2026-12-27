@@ -381,5 +381,5 @@ export async function activateSession(
   }
   void resumeSettingsSync(set, { id: accountId, username, serverUrl });
   notifySignedIn(get());
-  noteSlotSignIn(accountId);
+  noteSlotSignIn(accountId, sessionWrite);
 }
